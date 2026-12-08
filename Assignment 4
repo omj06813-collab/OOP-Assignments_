@@ -1,0 +1,52 @@
+
+#include <iostream>
+using namespace std;
+
+class Book {
+    int book_id;
+    string title;
+    string author;
+    float price;
+
+public:
+    // Default Constructor
+    Book() {
+        book_id = 0;
+        title = "Unknown";
+        author = "Unknown";
+        price = 0;
+    }
+
+    // Parameterized Constructor
+    Book(int id, string t, string a, float p) {
+        book_id = id;
+        title = t;
+        author = a;
+        price = p;
+    }
+
+    // Function to display book details
+    void display() {
+        cout << "\n--- Book Details ---" << endl;
+        cout << "Book ID: " << book_id << endl;
+        cout << "Title: " << title << endl;
+        cout << "Author: " << author << endl;
+        cout << "Price: Rs. " << price << endl;
+    }
+};
+
+int main() {
+    // Object using Default Constructor
+    Book b1;
+
+    // Object using Parameterized Constructor
+    Book b2(101, "Python Programming", "Guido van Rossum", 500);
+
+    cout << "Book with Default Details:";
+    b1.display();
+
+    cout << "\nBook with Complete Details:";
+    b2.display();
+
+    return 0;
+}
