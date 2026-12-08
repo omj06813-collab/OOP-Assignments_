@@ -1,0 +1,36 @@
+
+#include <iostream>
+using namespace std;
+
+class Student {
+    int roll_no;
+    string name;
+    string department;
+    float marks;
+
+public:
+    // Parameterized Constructor
+    Student(int roll_no, string name, string department, float marks) {
+        this->roll_no = roll_no;
+        this->name = name;
+        this->department = department;
+        this->marks = marks;
+    }
+
+    // Function to display student details
+    void display() {
+        cout << "\n--- Student Details ---" << endl;
+        cout << "Roll Number: " << roll_no << endl;
+        cout << "Name: " << name << endl;
+        cout << "Department: " << department << endl;
+        cout << "Marks: " << marks << endl;
+    }
+};
+
+int main() {
+    Student s1(101, "Rahul Sharma", "Computer Engineering", 85);
+
+    s1.display();
+
+    return 0;
+}
