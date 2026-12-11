@@ -1,0 +1,71 @@
+#include <iostream>
+using namespace std;
+
+class Vehicle {
+public:
+    string brand;
+    int year;
+
+    void getVehicleDetails() {
+        cout << "Enter brand: ";
+        cin >> brand;
+        cout << "Enter year: ";
+        cin >> year;
+    }
+
+    void displayVehicle() {
+        cout << "Brand: " << brand << endl;
+        cout << "Year: " << year << endl;
+    }
+};
+
+class Car : public Vehicle {
+public:
+    int seats;
+
+    void getCarDetails() {
+        getVehicleDetails();
+        cout << "Enter number of seats: ";
+        cin >> seats;
+    }
+
+    void displayCar() {
+        displayVehicle();
+        cout << "Seats: " << seats << endl;
+    }
+};
+
+class Bike : public Vehicle {
+public:
+    int engineCC;
+
+    void getBikeDetails() {
+        getVehicleDetails();
+        cout << "Enter engine CC: ";
+        cin >> engineCC;
+    }
+
+    void displayBike() {
+        displayVehicle();
+        cout << "Engine CC: " << engineCC << endl;
+    }
+};
+
+int main() {
+    Car c;
+    Bike b;
+
+    cout << "Enter Car Details:" << endl;
+    c.getCarDetails();
+
+    cout << "\nEnter Bike Details:" << endl;
+    b.getBikeDetails();
+
+    cout << "\nCar Information:" << endl;
+    c.displayCar();
+
+    cout << "\nBike Information:" << endl;
+    b.displayBike();
+
+    return 0;
+}
